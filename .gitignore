@@ -1,0 +1,7 @@
+.exe
+.apk
+__pycache__
+.pyc
+.vscode
+build
+storage
