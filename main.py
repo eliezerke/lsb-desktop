@@ -135,6 +135,15 @@ def main(screen: ft.Page) -> None:
             try:
                 self.indicators()
                 preview_pane.current.value = self.inst.next()
+                if len(preview_pane.current.value.split("\n")) < 5:
+                    preview_pane.current.size = 95
+                if 5 >= len(preview_pane.current.value.split("\n")) <= 10:
+                    preview_pane.current.size = 70
+                else:
+                    if preview_pane.current.size != 95 or 70: 
+                        preview_pane.current.size = 40 
+                    else:
+                        pass
                 try:
                     song_verse.current.value = self.inst.seek_verse
                 except:
@@ -160,6 +169,15 @@ def main(screen: ft.Page) -> None:
             try:
                 self.indicators()
                 preview_pane.current.value = self.inst.prev()
+                if len(preview_pane.current.value.split("\n")) < 5:
+                    preview_pane.current.size = 95
+                if 5 >= len(preview_pane.current.value.split("\n")) <= 10:
+                    preview_pane.current.size = 70
+                else:
+                    if preview_pane.current.size != 95 or 70: 
+                        preview_pane.current.size = 40 
+                    else:
+                        pass 
                 song_verse.current.value = self.inst.seek_verse
                 song_key.current.value = self.inst.data["key"]
                 main_disp_title.current.value = self.inst.data["title"] 
@@ -592,12 +610,11 @@ def main(screen: ft.Page) -> None:
             title=ft.TextField(bgcolor="transparent", adaptive=True, on_blur=lambda e: unfucus(e),on_focus=lambda e: fucused(e),icon=ft.Icons.SEARCH, border_color="transparent", hint_text="Search song here...", on_change=search, cursor_color=config_json["accent_color"], focus_color=config_json["accent_color"], fill_color="#12ccffff",border_radius=20, selection_color="orange", height=40, cursor_height=20, width=300),
             actions=[
                     ft.ProgressRing(ref=Progress_ring, visible=False,color=config_json["accent_color"], width=20, height=20, margin=ft.Margin.only(right=10)),update_state(),
-                    ft.IconButton(icon=ft.Icons.PLAY_ARROW, tooltip="present song", on_click=lambda: asyncio.create_task(screen.push_route("/presentation")), bgcolor="#442f3eff", margin=ft.Margin.only(right=10, left=10)),
+                    ft.IconButton(icon=ft.Icons.PLAY_ARROW, tooltip="present song", on_click=lambda: asyncio.create_task(screen.push_route("/presentation")), bgcolor="#442f3eff", margin=ft.Margin.only(right=10, left=15)),
                     ft.IconButton(ft.Icons.FAVORITE, tooltip="favourites", on_click=lambda e: screen.show_dialog(favourites(open_favourites)), bgcolor="#442f3eff", margin=ft.Margin.only(right=10)), 
-                    ft.IconButton(ft.Icons.HISTORY, tooltip="history", on_click=lambda e: screen.show_dialog(history(open_history)), bgcolor="#442f3eff", margin=ft.Margin.only(right=10)),  
                     ft.IconButton(ft.Icons.SETTINGS, tooltip="settings", on_click=lambda: asyncio.create_task(screen.push_route("/settings")), bgcolor="#442f3eff", margin=ft.Margin.only(right=10)), 
-                    ft.PopupMenuButton(bgcolor="#8842f3eff",menu_padding=5, padding=10,
-            items=[ft.PopupMenuItem(icon=ft.Icons.UPDATE, content="Update", on_click=lambda: asyncio.create_task(update_songbook())), ft.PopupMenuItem(icon=ft.Icons.INFO, content="About", on_click=lambda: asyncio.create_task(screen.push_route("/about")))],
+                    ft.PopupMenuButton(bgcolor="blue",menu_padding=5, padding=10,
+            items=[ft.PopupMenuItem(icon=ft.Icons.UPDATE, content="Update", on_click=lambda: asyncio.create_task(update_songbook())), ft.PopupMenuItem(icon=ft.Icons.ARCHIVE, content="History", on_click=lambda e: screen.show_dialog(history(open_history))), ft.PopupMenuItem(icon=ft.Icons.INFO, content="About", on_click=lambda: asyncio.create_task(screen.push_route("/about")))],
             menu_position=ft.PopupMenuPosition.OVER)], toolbar_height=75, color=config_json["accent_color"]),spacing=10,
             controls=
             [ 
@@ -730,10 +747,10 @@ def main(screen: ft.Page) -> None:
                            ft.Column(
                                controls=
                                [    
-                                   PresentModeTop(main_disp_title) ,
-                                   ft.Container(ft.Row(height=1),padding=1, ref=div_tp,  bgcolor="grey", height=1.5, margin=2),
+                                #    PresentModeTop(main_disp_title) ,
+                                #    ft.Container(ft.Row(height=1),padding=1, ref=div_tp,  bgcolor="grey", height=1.5, margin=2),
                                    PresentModeContent(preview_pane),
-                                   ft.Container(ft.Row(height=1),padding=0,expand=True),
+                                #    ft.Container(ft.Row(height=1),padding=0,expand=True),
                                    
                                    # footer div
                                    ft.Container(
@@ -744,17 +761,17 @@ def main(screen: ft.Page) -> None:
                                                
                                                controls= 
                                                [
-                                                   ft.Text(value="Song #0", ref=song_number, size=20, weight=ft.FontWeight.BOLD, color="grey")
+                                                   ft.Text(value="Song #0", ref=song_number, size=18, weight=ft.FontWeight.BOLD, color="grey")
                                                ]
                                                ),
                                            ft.Row(controls=
                                                 [
-                                                    ft.Text("Key", ref=song_key,size=20, weight=ft.FontWeight.BOLD, color="grey")
+                                                    ft.Text("Key", ref=song_key,size=18, weight=ft.FontWeight.BOLD, color="grey")
                                                 ]
                                                 ),
                                            ft.Row(controls=
                                                 [
-                                                    ft.Text(ref=song_verse, value="Verse", size=20, weight=ft.FontWeight.BOLD, color="grey"),
+                                                    ft.Text(ref=song_verse, value="Verse", size=18, weight=ft.FontWeight.BOLD, color="grey"),
                                                     ft.Icon(ref=is_next_availlable, icon=ft.Icons.ARROW_DOWNWARD, color="grey"),
                                                     ft.Icon(ref=is_prev_availlable, icon=ft.Icons.ARROW_UPWARD, color="grey"),
                                                 ]

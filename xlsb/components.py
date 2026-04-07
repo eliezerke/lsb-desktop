@@ -75,13 +75,13 @@ class PresentModeTop(Row):
 class PresentModeContent(Container):
     def __init__(self, ref):
         super().__init__()
-        self.expand = False
-        self.padding = 20
+        self.expand = True
+        self.padding = 5
         self.content = Row(
             controls=[
                 Text(value="", ref=ref, size=40, text_align=TextAlign.CENTER, margin=3, weight=FontWeight.W_600, color="white", expand=True),
                 
-            ], expand=False, alignment=MainAxisAlignment.CENTER
+            ], expand=True, alignment=MainAxisAlignment.SPACE_AROUND
         )
         
 class IndexTile(Button):

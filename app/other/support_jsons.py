@@ -20,7 +20,7 @@ And when we’re going to battle, we sing, and—and it gives us courage to go o
 
 app_data = {
     "name": "Livesongbook",
-    "title": "LSB1.0 - Bride",
+    "title": "Lsb1.0 - Bride",
     "icon": "icon.ico",
     "accent_color": "#ffffffff",
     "blue_col": "blue",
