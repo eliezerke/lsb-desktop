@@ -677,8 +677,6 @@ def main(screen: ft.Page) -> None:
                                     ft.Text(ref=main_disp, value="", size=12, width=300, selectable=True, expand=True, text_align=ft.TextAlign.CENTER),
                                     ft.Row(controls=[ft.Image(src=config_json["image"], width=100, opacity=.6),], alignment=ft.MainAxisAlignment.SPACE_AROUND,expand=True, width=300),
                                     ft.Row(controls=[ft.Text(""), ft.Text(config_json["description"], weight=ft.FontWeight.BOLD, opacity=.6, color=ft.Colors.BLUE), ft.Text("")], alignment=ft.MainAxisAlignment.SPACE_BETWEEN, expand=True, width=300),
-                                    ft.Row(controls=[ft.Text(""), ft.Text(config_json["copy"], opacity=.6), ft.Text("")], alignment=ft.MainAxisAlignment.SPACE_BETWEEN, expand=True, width=300),
-                                    ft.Row(controls=[ft.Text(""), ft.Text(config_json["version"], opacity=.6), ft.Text("")], alignment=ft.MainAxisAlignment.SPACE_BETWEEN, expand=True, width=300),
                                 ], scroll=ft.ScrollMode.ADAPTIVE,
                             )
                         
@@ -746,11 +744,8 @@ def main(screen: ft.Page) -> None:
                        ft.Container(
                            ft.Column(
                                controls=
-                               [    
-                                #    PresentModeTop(main_disp_title) ,
-                                #    ft.Container(ft.Row(height=1),padding=1, ref=div_tp,  bgcolor="grey", height=1.5, margin=2),
-                                   PresentModeContent(preview_pane),
-                                #    ft.Container(ft.Row(height=1),padding=0,expand=True),
+                               [
+                                 PresentModeContent(preview_pane),
                                    
                                    # footer div
                                    ft.Container(
@@ -967,7 +962,6 @@ def main(screen: ft.Page) -> None:
                 actions=[], toolbar_height=75, color=config_json["accent_color"]),
                 controls=
                 [
-                    # ft.Image(config_json["image"], margin=30, placeholder_fit=ft.BoxFit(ft.BoxFit.COVER)),
                     ft.Container(
                     ft.Row(
                       controls=
