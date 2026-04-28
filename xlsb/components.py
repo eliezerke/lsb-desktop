@@ -52,7 +52,7 @@ class LsbSettingsControl(View):
         self.appbar = ft.AppBar(
             leading=ft.IconButton(ft.Icons.ARROW_BACK, tooltip="back", on_click=lead["exit"], icon_color="white", icon_size=30),
             bgcolor="blue",
-            title=Text("Settings", size=25, color="white"),
+            title=Text("Settings", size=25, color="white", weight=ft.FontWeight.BOLD),
             actions=[], toolbar_height=75
         )
         

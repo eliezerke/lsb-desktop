@@ -1,4 +1,4 @@
-from xlsb.components import LsbContentBody, LsbNavControl, PresentModeContent, PresentModeTop, LsbSettingsControl
+from xlsb.components import LsbContentBody, LsbNavControl, PresentModeContent, LsbSettingsControl
 from app.update.auto import CheckSessionUpdates
 from xlsb.add_song import User_Song
 from app.other import support_jsons
@@ -958,7 +958,7 @@ def main(screen: ft.Page) -> None:
                 appbar= ft.AppBar(
                 leading=ft.IconButton(ft.Icons.ARROW_BACK, tooltip="back", icon_size=28, on_click=lambda: asyncio.create_task(screen.push_route("/"))),
                 bgcolor=config_json["blue_col"],
-                title=ft.Text(ref=main_disp_title, value="About", size=30),
+                title=ft.Text(ref=main_disp_title, value="About", size=30, weight=ft.FontWeight.BOLD),
                 actions=[], toolbar_height=75, color=config_json["accent_color"]),
                 controls=
                 [
